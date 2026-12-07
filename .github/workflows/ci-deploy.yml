@@ -56,8 +56,11 @@ jobs:
               rt = api.get_space_runtime(SPACE)
               if rt.stage in ("PAUSED", "STOPPED") or rt.raw.get("errorMessage"):
                   print(f"::warning::Space stage {rt.stage}: {rt.raw.get('errorMessage')}. Restarting it.")
-                  api.restart_space(SPACE)
-                  rt = api.get_space_runtime(SPACE)
+                  try:
+                      api.restart_space(SPACE)
+                      rt = api.get_space_runtime(SPACE)
+                  except Exception as e:   # the files are deployed; starting the Space is up to Hugging Face
+                      print(f"::warning::Files uploaded, but the Space could not be restarted: {str(e)[:300]}")
               print(f"::notice::Space stage after deploy: {rt.stage} {rt.raw.get('errorMessage') or ''}")
           except Exception as e:   # surface the reason as an annotation, readable without logs access
               print(f"::error::{type(e).__name__}: {str(e)[:900]}")
