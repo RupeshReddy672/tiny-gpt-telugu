@@ -1,6 +1,6 @@
 # Tiny GPT from scratch, trained on classical Telugu poetry
 
-**Live demo:** https://huggingface.co/spaces/RupeshReddy672/tiny-gpt-telugu
+**Live demo:** https://huggingface.co/spaces/RupeshReddy672/tiny-gpt-telugu (deployed automatically from this repo. As of December 2026 Hugging Face reports "Quota exceeded for flavor cpu-basic" on this account, so the Space may show as paused; `python app.py` runs the same app locally.)
 
 I wrote a GPT-style transformer by hand in PyTorch: token and position embeddings, causal self-attention, multi-head attention, feed-forward layers, residual connections, layer norm and sampling. I trained it one character at a time on a laptop-class CPU, using 1,021 poems from 11 Telugu satakams (Vemana, Sumati, Bhaskara, Dasarathi, Sri Kalahasteeswara and others). It writes new four-line padyams that end with Vemana's refrain *విశ్వదాభిరామ వినురవేమ!*. None of its words came from a dictionary: everything it writes comes from predicting the next Unicode character.
 
