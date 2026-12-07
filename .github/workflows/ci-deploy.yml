@@ -10,8 +10,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -22,8 +22,8 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
       - run: pip install huggingface_hub
@@ -38,9 +38,22 @@ jobs:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python - <<'PY'
-          import os
+          import os, sys
           from huggingface_hub import HfApi
-          HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
-              folder_path="space", repo_id="RupeshReddy672/tiny-gpt-telugu", repo_type="space",
-              commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub Actions")
+          SPACE = "RupeshReddy672/tiny-gpt-telugu"
+          token = os.environ.get("HF_TOKEN", "")
+          if not token:
+              print("::error::The HF_TOKEN repository secret is missing or empty.")
+              sys.exit(1)
+          api = HfApi(token=token)
+          try:
+              who = api.whoami()
+              print("Token belongs to", who["name"], "| role:", who.get("auth", {}).get("accessToken", {}).get("role"))
+              api.repo_info(SPACE, repo_type="space")
+              api.upload_folder(folder_path="space", repo_id=SPACE, repo_type="space",
+                                commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub Actions")
+          except Exception as e:   # surface the reason as an annotation, readable without logs access
+              print(f"::error::{type(e).__name__}: {str(e)[:900]}")
+              sys.exit(1)
+          print("Deployed to https://huggingface.co/spaces/" + SPACE)
           PY
