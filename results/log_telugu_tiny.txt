@@ -1,0 +1,15 @@
+telugu_tiny_3000: 113,354 parameters, vocab 74, 121,974 train / 14,242 val characters
+step     0 | train 4.3150 | val 4.3154 |   0.0 min
+step   250 | train 2.4189 | val 2.5081 |   0.5 min
+step   500 | train 2.2136 | val 2.3207 |   0.9 min
+step   750 | train 2.1044 | val 2.2359 |   1.3 min
+step  1000 | train 2.0371 | val 2.1877 |   1.7 min
+step  1250 | train 1.9824 | val 2.1481 |   2.2 min
+step  1500 | train 1.9455 | val 2.1290 |   2.6 min
+step  1750 | train 1.9158 | val 2.1168 |   3.0 min
+step  2000 | train 1.8827 | val 2.0982 |   3.4 min
+step  2250 | train 1.8616 | val 2.0851 |   3.8 min
+step  2500 | train 1.8422 | val 2.0769 |   4.2 min
+step  2750 | train 1.8309 | val 2.0748 |   4.6 min
+step  3000 | train 1.8212 | val 2.0693 |   5.1 min
+{"name": "telugu_tiny_3000", "corpus": "telugu", "model": "gpt", "size": "tiny", "iters": 3000, "params": 113354, "best_val_loss": 2.0693, "final_train_loss": 1.8212, "minutes": 5.1, "threads": 1}

@@ -1,0 +1,15 @@
+shakespeare_small_3000: 824,897 parameters, vocab 65, 1,003,854 train / 111,540 val characters
+step     0 | train 4.2224 | val 4.2166 |   0.2 min
+step   250 | train 2.3611 | val 2.3766 |   2.7 min
+step   500 | train 2.0707 | val 2.1253 |   5.2 min
+step   750 | train 1.8373 | val 1.9475 |   7.5 min
+step  1000 | train 1.6960 | val 1.8339 |   9.9 min
+step  1250 | train 1.6267 | val 1.7846 |  12.3 min
+step  1500 | train 1.5686 | val 1.7413 |  14.7 min
+step  1750 | train 1.5299 | val 1.7038 |  17.0 min
+step  2000 | train 1.5022 | val 1.6896 |  19.4 min
+step  2250 | train 1.4791 | val 1.6713 |  21.7 min
+step  2500 | train 1.4661 | val 1.6588 |  24.1 min
+step  2750 | train 1.4544 | val 1.6514 |  26.5 min
+step  3000 | train 1.4467 | val 1.6413 |  29.0 min
+{"name": "shakespeare_small_3000", "corpus": "shakespeare", "model": "gpt", "size": "small", "iters": 3000, "params": 824897, "best_val_loss": 1.6413, "final_train_loss": 1.4467, "minutes": 29.0, "threads": 2}

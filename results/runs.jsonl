@@ -1,0 +1,7 @@
+{"name": "shakespeare_small_3000", "corpus": "shakespeare", "model": "gpt", "size": "small", "iters": 3000, "params": 824897, "best_val_loss": 1.6413, "final_train_loss": 1.4467, "minutes": 29.0, "threads": 2}
+{"name": "telugu_bigram", "corpus": "telugu", "model": "bigram", "size": "bigram", "iters": 3000, "params": 5476, "best_val_loss": 2.7639, "final_train_loss": 2.7019, "minutes": 0.3, "threads": 1}
+{"name": "telugu_tiny_3000", "corpus": "telugu", "model": "gpt", "size": "tiny", "iters": 3000, "params": 113354, "best_val_loss": 2.0693, "final_train_loss": 1.8212, "minutes": 5.1, "threads": 1}
+{"name": "telugu_small_3000", "corpus": "telugu", "model": "gpt", "size": "small", "iters": 3000, "params": 827210, "best_val_loss": 2.0266, "final_train_loss": 1.499, "minutes": 47.4, "threads": 1}
+{"name": "telugu_medium_1500", "corpus": "telugu", "model": "gpt", "size": "medium", "iters": 1500, "params": 2719178, "best_val_loss": 2.0161, "final_train_loss": 1.4498, "minutes": 60.3, "threads": 1}
+{"name": "telugu_plus_small_3000", "corpus": "telugu_plus", "model": "gpt", "size": "small", "iters": 3000, "params": 827210, "best_val_loss": 2.1358, "final_train_loss": 1.7253, "minutes": 47.5, "threads": 1}
+{"name": "telugu_plus_small_6000", "corpus": "telugu_plus", "model": "gpt", "size": "small", "iters": 6000, "params": 827210, "best_val_loss": 2.0815, "final_train_loss": 1.4988, "minutes": 58.8, "threads": 2}

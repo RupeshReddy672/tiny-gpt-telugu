@@ -1,0 +1,46 @@
+# On every push to main: run the tests, then (only if they pass) upload the app to the Hugging Face Space.
+name: test-and-deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt pytest==9.2.0
+      - run: pytest -q tests
+
+  deploy:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install huggingface_hub
+      - name: Stage the Space's files
+        run: |
+          mkdir space
+          cp -r app.py requirements.txt src assets space/
+          mkdir space/models && cp models/telugu_best.pt models/shakespeare_best.pt space/models/
+          cp deploy/space_README.md space/README.md
+      - name: Upload to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
+              folder_path="space", repo_id="RupeshReddy672/tiny-gpt-telugu", repo_type="space",
+              commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub Actions")
+          PY

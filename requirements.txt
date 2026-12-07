@@ -1,0 +1,6 @@
+# Packages the Gradio app needs (Hugging Face Spaces installs these; Gradio itself comes from sdk_version).
+# The extra index gives the small CPU-only build of PyTorch instead of the 2 GB CUDA build.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
+numpy==2.5.3
+matplotlib==3.11.2

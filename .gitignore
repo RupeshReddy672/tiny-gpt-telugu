@@ -1,0 +1,15 @@
+.venv312/
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env
+.gradio/
+flagged/
+data/processed/
+models/*.pt
+!models/telugu_best.pt
+!models/shakespeare_best.pt
+data/raw/*
+!data/raw/.gitkeep

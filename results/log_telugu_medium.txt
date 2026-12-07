@@ -1,0 +1,9 @@
+telugu_medium_1500: 2,719,178 parameters, vocab 74, 121,974 train / 14,242 val characters
+step     0 | train 4.3036 | val 4.3051 |   0.9 min
+step   250 | train 2.3616 | val 2.4372 |  11.0 min
+step   500 | train 2.0799 | val 2.2209 |  20.6 min
+step   750 | train 1.8574 | val 2.0862 |  30.0 min
+step  1000 | train 1.6661 | val 2.0276 |  39.7 min
+step  1250 | train 1.5314 | val 2.0161 |  50.3 min
+step  1500 | train 1.4498 | val 2.0169 |  60.3 min
+{"name": "telugu_medium_1500", "corpus": "telugu", "model": "gpt", "size": "medium", "iters": 1500, "params": 2719178, "best_val_loss": 2.0161, "final_train_loss": 1.4498, "minutes": 60.3, "threads": 1}

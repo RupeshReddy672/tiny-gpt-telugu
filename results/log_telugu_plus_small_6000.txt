@@ -1,0 +1,15 @@
+telugu_plus_small_6000: 827,210 parameters, vocab 74, 342,914 train / 14,242 val characters
+step     0 | train 4.3487 | val 4.3401 |   0.2 min
+step   500 | train 2.3502 | val 2.4772 |   8.1 min
+step  1000 | train 2.0318 | val 2.2807 |  12.7 min
+step  1500 | train 1.8712 | val 2.1898 |  17.3 min
+step  2000 | train 1.7727 | val 2.1607 |  21.9 min
+step  2500 | train 1.7017 | val 2.1313 |  26.5 min
+step  3000 | train 1.6496 | val 2.1286 |  31.0 min
+step  3500 | train 1.6036 | val 2.0839 |  35.6 min
+step  4000 | train 1.5715 | val 2.0868 |  40.3 min
+step  4500 | train 1.5446 | val 2.0944 |  45.0 min
+step  5000 | train 1.5241 | val 2.0908 |  49.6 min
+step  5500 | train 1.5092 | val 2.0828 |  54.2 min
+step  6000 | train 1.4988 | val 2.0815 |  58.8 min
+{"name": "telugu_plus_small_6000", "corpus": "telugu_plus", "model": "gpt", "size": "small", "iters": 6000, "params": 827210, "best_val_loss": 2.0815, "final_train_loss": 1.4988, "minutes": 58.8, "threads": 2}

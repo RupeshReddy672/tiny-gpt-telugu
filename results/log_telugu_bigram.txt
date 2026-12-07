@@ -1,0 +1,15 @@
+telugu_bigram: 5,476 parameters, vocab 74, 121,974 train / 14,242 val characters
+step     0 | train 4.8110 | val 4.8176 |   0.1 min
+step   250 | train 2.7443 | val 2.7941 |   0.1 min
+step   500 | train 2.7236 | val 2.7746 |   0.1 min
+step   750 | train 2.7156 | val 2.7704 |   0.1 min
+step  1000 | train 2.7104 | val 2.7657 |   0.1 min
+step  1250 | train 2.7081 | val 2.7662 |   0.1 min
+step  1500 | train 2.7065 | val 2.7679 |   0.1 min
+step  1750 | train 2.7074 | val 2.7686 |   0.1 min
+step  2000 | train 2.7044 | val 2.7646 |   0.2 min
+step  2250 | train 2.7032 | val 2.7663 |   0.2 min
+step  2500 | train 2.7030 | val 2.7639 |   0.2 min
+step  2750 | train 2.7023 | val 2.7653 |   0.2 min
+step  3000 | train 2.7019 | val 2.7651 |   0.2 min
+{"name": "telugu_bigram", "corpus": "telugu", "model": "bigram", "size": "bigram", "iters": 3000, "params": 5476, "best_val_loss": 2.7639, "final_train_loss": 2.7019, "minutes": 0.3, "threads": 1}
