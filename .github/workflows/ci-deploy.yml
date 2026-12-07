@@ -51,7 +51,14 @@ jobs:
               print("Token belongs to", who["name"], "| role:", who.get("auth", {}).get("accessToken", {}).get("role"))
               api.repo_info(SPACE, repo_type="space")
               api.upload_folder(folder_path="space", repo_id=SPACE, repo_type="space",
+                                delete_patterns=["index.html", "style.css"],   # leftovers from the Space template
                                 commit_message=f"Deploy {os.environ['GITHUB_SHA'][:7]} from GitHub Actions")
+              rt = api.get_space_runtime(SPACE)
+              if rt.stage in ("PAUSED", "STOPPED") or rt.raw.get("errorMessage"):
+                  print(f"::warning::Space stage {rt.stage}: {rt.raw.get('errorMessage')}. Restarting it.")
+                  api.restart_space(SPACE)
+                  rt = api.get_space_runtime(SPACE)
+              print(f"::notice::Space stage after deploy: {rt.stage} {rt.raw.get('errorMessage') or ''}")
           except Exception as e:   # surface the reason as an annotation, readable without logs access
               print(f"::error::{type(e).__name__}: {str(e)[:900]}")
               sys.exit(1)
